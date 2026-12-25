@@ -1,0 +1,109 @@
+void wheelspin()
+{
+form.reset();
+form.create_window(trl("Wheel Spinner"), false);
+int add = form.create_button(trl("&Add Wheel"));
+int edit = form.create_button(trl("&Edit Wheel"));
+int manage = form.create_button(trl("&Manage Wheels"));
+int stats = form.create_button(trl("&Wheel Stats"));
+    int clearHistory = form.create_button(trl("&Clear Spin History"));
+    int resultsBox = form.create_input_box(trl("Spin &History"), join(resultsHistory, "\n"), "", 0, true, true, true);
+int spin = form.create_button(trl("&Spin Wheel"));
+int settings = form.create_button(trl("Spin Se&ttings"));
+int quit = form.create_button(trl("&Quit"));
+while (true)
+{
+wait(5);
+form.monitor();
+if(alt_is_down() and key_pressed(KEY_F4) or key_repeating(KEY_ESCAPE))
+{
+    setupmenu(false);
+    m.add_item(trl("Yes"), "yes");
+    m.add_item(trl("No"), "no");
+    m.intro_text =trl("Are you sure you want to exit?");
+    int res = m.run();
+    if(res==-1)
+    {
+wheelspin();
+}
+    if (m.get_item_id(m.get_selected_item()) == "yes")
+    {
+        speak(trl("Exiting"));
+        wait(500);
+writedata();
+        exit();
+    }
+    if (m.get_item_id(m.get_selected_item()) == "no")
+    {
+wheelspin();
+    }
+}
+if (form.is_pressed(add))
+{
+add_wheel();
+}
+if (form.is_pressed(edit))
+{
+edit_wheel();
+}
+if (form.is_pressed(manage))
+{
+manage_wheels();
+}
+if (form.is_pressed(stats))
+{
+view_stats();
+}
+if (form.is_pressed(spin))
+{
+spin_wheel();
+}
+if (form.is_pressed(settings))
+{
+spinsettings();
+}
+        if (form.is_pressed(clearHistory))
+{
+            setupmenu(false);
+            m.add_item(trl("Yes"), "yes");
+            m.add_item(trl("No"), "no");
+            m.intro_text=trl("Are you sure you want to clear the spin results history?");
+            int res = m.run();
+            if (res == -1) wheelspin();
+            if (m.get_item_id(m.get_selected_item()) == "yes")
+{
+                resultsHistory.resize(0);
+                alert(trl("Cleared"), trl("Spin history cleared."));
+writedata();
+                wheelspin();
+            }
+            if (m.get_item_id(m.get_selected_item()) == "no")
+{
+                wheelspin();
+            }
+        }
+if (form.is_pressed(quit))
+{
+    setupmenu(false);
+    m.add_item(trl("Yes"), "yes");
+    m.add_item(trl("No"), "no");
+    m.intro_text=trl("Are you sure you want to exit?");
+    int res = m.run();
+    if(res==-1)
+    {
+wheelspin();
+}
+    if (m.get_item_id(m.get_selected_item()) == "yes")
+    {
+        speak(trl("Exiting"));
+        wait(500);
+writedata();
+        exit();
+    }
+    if (m.get_item_id(m.get_selected_item()) == "no")
+    {
+wheelspin();
+    }
+}
+}
+}

@@ -1,0 +1,62 @@
+sound dlg_cue;
+bool dlg(string message, bool dlgcoppy=true, bool dlgsound=false, int timeout=-1)
+{
+timer timeouter;
+if(dlgsound==true) dlg_play_cue("sounds/error.ogg");
+speak(message);
+while(true)
+{
+wait(5);
+if (timeout>-1 and timeouter.elapsed>=timeout)
+return false;
+if (key_repeating(KEY_C) and dlgcoppy==true)
+{
+dlg_play_cue("sounds/copy.ogg");
+speak("Text copied");
+clipboard_copy_text(message);
+}
+if (key_repeating(KEY_LEFT) or key_repeating(KEY_RIGHT) or key_repeating(KEY_UP) or key_repeating(KEY_DOWN))
+{
+speak(message);
+}
+if (key_repeating(KEY_ESCAPE))
+{
+return true;
+}
+if(key_repeating(KEY_RETURN))
+{
+break;
+}
+}
+return false;
+}
+void dlg_play_cue(string filename)
+{
+if (file_exists(filename))
+{
+dlg_cue.load(filename);
+dlg_cue.play();
+}
+}
+void dlgmessage(string messages)
+{
+dlg_play_cue("sounds/open.ogg");
+string[] d = string_split(messages, "--", true);
+bool escaped = dlg(d[0], dlgsound:false);
+if (escaped)
+{
+dlg_play_cue("sounds/close.ogg");
+return;
+}
+for (uint i = 1; i < d.length(); i++)
+{
+dlg_play_cue("sounds/scroll.ogg");
+escaped = dlg(d[i], dlgsound:false);
+if (escaped)
+{
+dlg_play_cue("sounds/close.ogg");
+return;
+}
+}
+dlg_play_cue("sounds/close.ogg");
+}

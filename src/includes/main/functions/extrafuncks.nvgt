@@ -1,0 +1,83 @@
+bool alt_is_down()
+{
+if(key_down(KEY_LMENU) or key_down(KEY_RMENU))
+{
+return true;
+}
+return false;
+}
+bool control_is_down()
+{
+if(key_down(KEY_LCONTROL) or key_down(KEY_RCONTROL))
+{
+return true;
+}
+return false;
+}
+bool shift_is_down()
+{
+if(key_down(KEY_LSHIFT) or key_down(KEY_RSHIFT))
+{
+return true;
+}
+return false;
+}
+bool string_starts_with(const string& in str, const string& in start)
+{
+if (str.length()>=start.length())
+{
+return (str.substr(0, start.length()) == start);
+}
+return false;
+}
+bool string_ends_with(const string& in str,const string& in ending)
+{
+if (str.length()>=ending.length())
+{
+return (str.substr(str.length()-ending.length())==ending);
+}
+return false;
+}
+string find_sound(string soundname)
+{
+string[] snd=find_files(soundname);
+if (snd.length()>0)
+{
+string[] a_path=string_split(soundname,"/",true);
+string path=string_replace(soundname,a_path[a_path.length()-1],"",true);
+return path+snd[random(0,snd.length()-1)];
+}
+else
+return "";
+}
+string strip_extension(string filename)
+{
+    int dotIndex = filename.rfind(".");
+    if (dotIndex != -1)
+    {
+        return filename.substr(0, dotIndex);
+    }
+    return filename;
+}
+string strip_directory(string path)
+{
+    int lastSlash = path.rfind("/");
+    if (lastSlash == -1)
+        lastSlash = path.rfind("\\");
+    if (lastSlash != -1)
+        return path.substr(lastSlash + 1);
+    return path;
+}
+string trim(const string&in str)
+{
+string result = str;
+while (result.length() > 0 && (string_left(result, 1) == " " || string_left(result, 1) == "\n" || string_left(result, 1) == "\r"))
+{
+result = string_trim_left(result, 1);
+}
+while (result.length() > 0 && (string_right(result, 1) == " " || string_right(result, 1) == "\n" || string_right(result, 1) == "\r"))
+{
+result = string_trim_right(result, 1);
+}
+return result;
+}

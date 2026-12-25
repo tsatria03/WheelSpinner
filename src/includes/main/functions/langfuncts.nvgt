@@ -1,0 +1,129 @@
+array<string> list_languages()
+{
+    array<string> result;
+    string[] normalLangs = find_files("data/lang/normal/*.lng");
+    for (uint i = 0; i < normalLangs.length(); i++)
+    {
+        string name = strip_extension(strip_directory(normalLangs[i]));
+        result.insert_last(name);
+    }
+    string[] variantLangDirs = find_directories("data/lang/variants/*");
+    for (uint i = 0; i < variantLangDirs.length(); i++)
+    {
+        string langFolder = strip_directory(variantLangDirs[i]);
+        string[] variants = find_files("data/lang/variants/" + langFolder + "/*.lng");
+        for (uint j = 0; j < variants.length(); j++)
+        {
+            string variantName = strip_extension(strip_directory(variants[j]));
+            result.insert_last(langFolder + "/" + variantName);
+        }
+    }
+    result.sort_ascending();
+    return result;
+}
+
+string clean_key(string key)
+{
+    key = trim(key).lower();
+    string cleaned = "";
+    for (uint i = 0; i < key.length(); i++)
+    {
+        string c = key.substr(i, 1);
+        if (c != "." && c != ":" && c != "(" && c != ")")
+            cleaned += c;
+    }
+    return cleaned;
+}
+string trl(string key)
+{
+    if (currentlangfile.lower() == "none") return key;
+    string cleanedKey = clean_key(key);
+    if (!g_lang.exists(cleanedKey))
+        return key;
+    return string(g_lang[cleanedKey]);
+}
+
+void load_language(string langfile)
+{
+    g_lang.clear();
+    if (langfile.lower() == "none")
+    {
+        currentlangfile = "None";
+        writepreffs();
+        return;
+    }
+    bool fallback = false;
+    string filepath;
+    if (langfile.find("/") != -1)
+    {
+        string[] parts = string_split(langfile, "/");
+        if (parts.length() == 2)
+        {
+            filepath = "data/lang/variants/" + parts[0] + "/" + parts[1] + ".lng";
+        }
+        else
+        {
+            alert("Warning", "Invalid language path format: '" + langfile + "'. Falling back to English.");
+            langfile = "English";
+            filepath = "data/lang/normal/English.lng";
+            fallback = true;
+        }
+    }
+    else
+    {
+        filepath = "data/lang/normal/" + langfile + ".lng";
+    }
+    string content = get_file_contents(filepath);
+    if (trim(content) == "")
+    {
+        if (langfile != "English")
+        {
+            alert("Warning", "The language file '" + filepath + "' is missing or empty. Falling back to English.");
+            fallback = true;
+            langfile = "English";
+            filepath = "data/lang/normal/English.lng";
+            content = get_file_contents(filepath);
+        }
+        if (trim(content) == "")
+        {
+            alert("Critical Error", "The fallback language file 'English.lng' is missing or empty. Cannot continue.");
+            exit();
+        }
+    }
+    string[] lines = string_split(content, "\n");
+    bool foundValidEntry = false;
+    for (uint i = 0; i < lines.length(); i++)
+    {
+        string line = trim(lines[i]);
+        if (line == "" || line[0] == ';' || line[0] == '#') continue;
+        int eq = line.find("=");
+        if (eq > 0)
+        {
+            string key = trim(line.substr(0, eq));
+            string value = trim(line.substr(eq + 1));
+            g_lang.set(clean_key(key), value);
+            foundValidEntry = true;
+        }
+    }
+    if (!foundValidEntry)
+    {
+        if (langfile != "English")
+        {
+            alert("Warning", "The language file '" + filepath + "' contained no valid entries. Falling back to English.");
+            fallback = true;
+            langfile = "English";
+            load_language(langfile);
+            return;
+        }
+        else
+        {
+            alert("Critical Error", "The fallback language file 'English.lng' contains no valid entries. Cannot continue.");
+            exit();
+        }
+    }
+    if (fallback)
+    {
+        currentlangfile = "English";
+        writepreffs();
+    }
+}

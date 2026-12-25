@@ -1,0 +1,23 @@
+void setupmenu(bool music_added = true)
+{
+if (music_added)
+{
+m.add_music("sounds/main/ui/menu/music.ogg");
+} else
+{
+m.add_music("");
+}
+m.reset(true); // clean baseline like the other apps (also turns side_scrolling and positions off)
+m.automatic_intro = true;
+m.focus_first_item = false;
+m.first_letter_navigation = true; // reset(true) clears this; WheelSpinner relies on first-letter jump in its lists
+m.speak_position_information = false;
+m.side_scrolling = false;
+m.wrap = true;
+m.click_sound = "sounds/main/ui/menu/click.ogg";
+m.close_sound = "sounds/main/ui/menu/close.ogg";
+m.edge_sound = "sounds/main/ui/menu/edge.ogg";
+m.enter_sound = "sounds/main/ui/menu/enter.ogg";
+m.open_sound = "sounds/main/ui/menu/open.ogg";
+m.wrap_sound = "sounds/main/ui/menu/wrap.ogg";
+}

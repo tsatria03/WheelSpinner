@@ -1,4 +1,4 @@
-new in 1.6
+New in 1.6.
 Fixed an issue where the remaining option count in the “Spin Again” prompt did not decrease after spinning. This always showed the full original option count instead of the unused count.
 Fixed a bug where used spin options were not being saved properly across app restarts, causing wheels to reset unexpectedly or show incorrect available options.
 Fixed an issue where the app failed to properly clear used spin options when a wheel was fully exhausted. It now correctly resets all relevant entries for that wheel.
@@ -9,7 +9,7 @@ Introduced a setting toggle for No Repeat Spins in the Spin Settings menu, allow
 Added support for No Repeat Spins, which temporarily removes chosen options from a wheel after being spun, preventing them from appearing again until reset.
 Added helpfull descriptions to all of the sections found in the other language varients. This makes it easier for those who like contributing to adding various languages.
 Made it so wheel data gets aughtomaticly saved upon exiting the program.
-new in 1.5
+New in 1.5.
 Added a global spin counter to the Wheel Stats menu. You can now see the total number of spins across all wheels. This is shown at the top of the statistics screen for quick insight into your overall usage stats for all of your wheels.
 Updated the readme file with  Expanded sound pack guides to include the support for per-wheel custom sound folders. The new section explains how wheel-specific sounds override global wheel packs automatically during spins, and provides guidance for structuring custom sound folders effectively.
 Added support for per-wheel custom sound packs. Each wheel can now have its own spin and ding sounds by placing them in a sounds/app/wheels/wheelname/ folder. If no custom sounds are found, the app will fall back to the default global wheel type sounds as before.
@@ -20,7 +20,7 @@ Updated the readme file with expanded translation guides to include support for 
 Revamped the language selection list found in the spin settings menu. The language selection interface has been streamlined into a single list that includes both base languages and their variants. This makes it easier to browse all of the options while keeping things accessible via first-letter navigation.
 Reorganized the language file structure. Base languages such as English and Spanish are now stored in the normal folder. Variants of these languages such as English/Angry, English/Happy, and English/Sad are placed in the variants folder under their respective language subfolders for better organization and scalability.
 Made it so if the selected language file is missing, empty, or contains no valid translations, the app now automatically falls back to English instead of exiting. A warning message is shown once, and the selected language is reset to English in the saved settings to prevent future errors. If the fallback English file is also missing or invalid, a critical error will be displayed and the app will exit gracefully.
-new in 1.4
+New in 1.4.
 Improved the language loading system. From now on, if the selected language file is missing, empty, or contains no valid translations, the app will display a critical error and exit gracefully.
 Added some more missing entries to all of the language files.
 Fixed an issue where translations were case-sensitive. From now on, You no longer need to duplicate entries in your language files for upper/lowercase differences. The app will load and recognise them like normal.
@@ -31,7 +31,7 @@ The edit wheel section of the app is now translatable.
 The manage wheel section of the app is now translatable.
 The add wheel section of the app is now translatable.
 Rewrote the entire translation system from scratch.
-new in 1.3
+New in 1.3.
 Updated the readme file with a new guide on creating your own translation languages to use in the app.
 Added the option to directly change the language of the app in the spin settings menu.
 The first spin wheel and show recent wheel sections are now translatable.
@@ -42,7 +42,7 @@ The export selected wheels section of the app is now translatable.
 The export wheels section of the app is now translatable.
 The general and main sections of the app are now translatable.
 Started the process of making this app translatable to other languages.
-new in 1.2
+New in 1.2.
 Added the ability to track your most recent wheel spins using the new spin results history panel. Your last 100 spin results are now saved between sessions automatically. You can view your entire spin history from the main section of the app, and clear it at any time if you wish to do so.
 Updated the readme file with a new guide on creating your own wheel packs to use in the app.
 Added support for creating your own custom wheel packs. Each pack folder contains its own set of spin and ding sounds, allowing users to fully customize the sound for each wheel.
@@ -53,7 +53,7 @@ Fixed an issue where exporting wheels would overwrite the entire wheels.txt file
 Added a search feature to the spin wheel menu that lets you directly spin a wheel just by typing part of its name. If multiple wheels match the same criteria, a menu will pop up with a list of wheels you can choose from.
 Added a "Most Recently Used Wheels" option to the Spin Wheel menu, allowing quick access to the last 5 wheels you've spun.
 Added the ability to export and import wheel-related settings. You can now save your spin preferences to a file and reload them later or share them with others.
-new in 1.1
+New in 1.1.
 Fixed an issue where wheel lock states and spin counts were not being properly exported or restored. The locked wheels now retain their status when imported. The spin history is also now properly saved and restored on import as well.
 Added the ability to export the locked states and spin counts of all wheels to a file, making it easy to back them up and restore them later through import.
 Added a prompt for exitting the app when pressing the escape key, or pressing the quit button in the main screen.
@@ -64,7 +64,7 @@ Added the ability to track the usage stats of each wheel found in the edit and s
 Added an option to delete all unlocked wheels found in the edit wheels menu. Locked wheels will not be effected.
 You can now delete all wheels found in the edit wheels menu.
 Added an option to import only selected wheels from a file using a multi-selection list in the wheel manager menu.
-new in 1.0
+New in 1.0.
 Added an option to export only selected wheels to a file using a multi-selection list in the wheel manager menu.
 Made it so the app checks for duplicate wheels before Proceeding to import them.
 Added confirmation prompts for exporting and importing all existing wheels from a file.

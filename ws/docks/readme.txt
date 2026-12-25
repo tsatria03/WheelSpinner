@@ -1,16 +1,20 @@
 Welcome to my simple wheel spinner!
+
 This is a lightweight decision-making app designed for fun, randomness, or quick choices. Whether you're deciding what game to play, who goes first, or what to eat, this app spins a virtual wheel and gives you a randomized result using real-time spinning logic.
 
 App Features
+
 The ability to add Custom Wheels. Create your own wheels with as many choices as you want. Each wheel can be edited, renamed, or deleted anytime.
 The ability to save all of your created wheels and spinning settings to a file. All of your wheels and spinning preferences are automatically saved to disk and restored on the next launch.
 The ability to adjust various spinning settings. This includes sliders for spin speed, slowdown rate, tick count, and randomness—letting you fine-tune exactly how the wheel feels when it spins.
 
 How to Use.
+
 To get started, launch the app and add a new wheel by entering a name and your list of options. Once your wheels are created, choose “Spin Wheel, select the one you want, and let it spin!
 If you’d like to tweak how the wheel behaves, head into “Spin Settings” to adjust the speed, slowdown, tick count, and randomness. Your wheels are automatically saved in data/saves/spinner.dat, and your spin settings are stored in data/preffs/spinsets.dat.
 
 Creating Your Own Wheel Packs
+
 A Wheel Pack is simply a folder that contains custom spin and ding sounds used during wheel spins. It allows you to fully customize how the wheel sounds when spinning and landing, giving each wheel a unique audio experience.
 To create a new wheel pack, navigate to the sounds/app/wheels directory. Inside this folder, create a new folder for your pack.
 For example, you might create a folder called sounds/app/wheels/party_wheel. Inside your new folder, add sound files for both spinning and dingging.
@@ -22,6 +26,7 @@ You can also create custom sound packs for individual wheels by placing spin and
 Per-wheel sound packs take priority when spinning that specific wheel. If a custom sound folder exists for a wheel, such as sounds/app/wheels/Animals, it will always use those sounds during the spin, regardless of which global wheel pack is selected in the settings menu.
 
 Translating WheelSpinner
+
 To create a new translation, first go to the data/lang/normal/ folder. Copy the English.lng file and rename it to your new language name (for example, Spanish.lng).
 Open your .lng file in a text editor. Translate the text after each equal sign while keeping the keys intact. Once you have translated the necessary lines, save the file. Your new language will automatically appear in the Spin Settings menu inside the app.
 If you want to create variants (for example, "English/Angry" or "German/Silly"), create a folder inside data/lang/variants/ with your base language name, and place the variant .lng files inside it. Variant files should also be based on a copy of the original English.lng structure, but feel free to modify the tone, wording, or style however you want.

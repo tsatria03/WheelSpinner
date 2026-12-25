@@ -1,6 +1,16 @@
 # Auto detect text files and perform LF normalization
 * text=auto
 
+# Pin game-data and script files to CRLF so the engine's parsers and the AngelScript compiler always see Windows line endings on every platform.
+*.nvgt text eol=crlf
+*.py text eol=crlf
+*.txt text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.iss text eol=crlf
+*.md text eol=crlf
+*.ini text eol=crlf
+
 #binary files
 *.dat linguist-language=Binary
 

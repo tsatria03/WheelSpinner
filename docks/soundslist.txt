@@ -1,8 +1,0 @@
-applaunch.ogg
-menuclick.ogg
-menuclose.ogg
-menuedge.ogg
-menuenter.ogg
-menuopen.ogg
-menuwrap.ogg
-total files: 7

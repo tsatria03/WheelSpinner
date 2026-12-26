@@ -3649,7 +3649,7 @@ class control {
 						}
 					}
 				}
-				if (@event_callback != null and list_position != old_list_position) {
+				if (@event_callback != null and speak_pos) {
 					dictionary args = {{"multinav", multinav_characters}};
 					if (event_callback(f, tab_index, event_list_cursor, args) == 1) {
 						list_position = old_list_position;

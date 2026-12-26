@@ -3,4 +3,4 @@ spinGrowth=2
 spinBaseTicks=50
 spinRandomRange=50
 currentlangfile=None
-wheeltype=wheel
+wheeltype=wheel3
